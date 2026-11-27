@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sadece 4 Aşamada Kendi Başınıza İkametgâh Belgesi Alma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="assets/images/logo_edevlet.png" />
+  ...
+  </head>
+  <body class="font-normal">
+    <!-- Vektör İkon Tanımları -->
+    <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+      <symbol
+        id="icon-home"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"
+        />
+      </symbol>
+      <symbol
+        id="icon-settings"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="3" />
+        <path
+          d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+        />
+      </symbol>
+      <symbol
+        id="icon-volume-on"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </symbol>
+      <symbol
+        id="icon-volume-off"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </symbol>
+      <symbol
+        id="icon-lock"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+      </symbol>
+      <symbol
+        id="icon-check"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="20 6 9 17 4 12" />
+      </symbol>
+      <symbol
+        id="icon-hand-scroll"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2" />
+        <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v6" />
+        <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" />
+        <path
+          d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"
+        />
+      </symbol>
+      <symbol
+        id="icon-arrow-down"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="12" y1="4" x2="12" y2="19" />
+        <polyline points="6 13 12 19 18 13" />
+      </symbol>
+      <symbol
+        id="icon-arrow-up"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="12" y1="20" x2="12" y2="5" />
+        <polyline points="6 11 12 5 18 11" />
+      </symbol>
+    </svg>
+
+    <div class="viewport-wrapper">
+      <div class="phone-frame" id="phoneFrame">
+        <div class="phone-notch" aria-hidden="true"></div>
+
+        <!-- =========================================================
+           BÖLÜM 1: ANA SAYFA (HOME)
+      ========================================================= -->
+        <section id="screen-home" class="view active">
+          <div class="scroll-content home-container">
+            <div class="edevlet-logo-card" aria-label="e-Devlet Kapısı">
+              <img
+                src="assets/images/logo_edevlet.png"
+                onerror="
+                  this.onerror = null;
+                  this.src = 'logo_edevlet.png';
+                "
+                alt="e-Devlet Kapısı Logosu"
+                class="edevlet-logo-img"
+              />
+              <div class="edevlet-brand-text">
+                <span class="brand-domain">türkiye.gov.tr</span>
+                <span class="brand-badge">Kullanım Kılavuzu</span>
+              </div>
+            </div>
+
+            <h1 class="home-title">
+              Sadece 4 Aşamada Kendi Başınıza İkametgâh Belgesi Alma
+            </h1>
+            <p class="home-subtitle">
+              Günlük işlemlerinizde kimseye ihtiyaç duymadan, kendi hızınızda ve
+              güvenle e-Devlet kullanmayı öğrenebilirsiniz.
+            </p>
+
+            <button
+              class="btn-tactile-primary"
+              onclick="goToSetup()"
+              type="button"
+            >
+              Kullanım Kılavuzunu Başlat
+            </button>
+          </div>
+        </section>
+
+        <!-- =========================================================
+           BÖLÜM 2: TANITIM VE DÜZEN AYARLARI
+      ========================================================= -->
+        <section id="screen-setup" class="view">
+          <header class="manual-header">
+            <h2>Ekran ve Ses Ayarları</h2>
+            <p class="header-desc">
+              Öğrenmeye başlamadan önce size en rahat gelen görünümü
+              seçebilirsiniz.
+            </p>
+          </header>
+
+          <div class="scroll-content setup-body">
+            <div class="manual-panel">
+              <div class="control-row">
+                <span class="control-label">Sesli Anlatım</span>
+                <button
+                  id="setup-audio-btn"
+                  class="btn-tactile-toggle active"
+                  onclick="toggleAudioSetting()"
+                  type="button"
+                >
+                  <svg class="icon-sm"><use href="#icon-volume-on"></use></svg>
+                  <span>Ses Açık</span>
+                </button>
+              </div>
+
+              <div class="control-row">
+                <span class="control-label">Ses Hızı</span>
+                <div class="btn-pair">
+                  <button
+                    id="setup-speed-slow"
+                    class="btn-tactile-choice"
+                    onclick="setAudioSpeed(0.85)"
+                    type="button"
+                  >
+                    Yavaş Ses
+                  </button>
+                  <button
+                    id="setup-speed-normal"
+                    class="btn-tactile-choice active"
+                    onclick="setAudioSpeed(1.0)"
+                    type="button"
+                  >
+                    Normal Ses
+                  </button>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <span class="control-label">Yazı Boyutu</span>
+                <div class="btn-pair">
+                  <button
+                    id="setup-font-normal"
+                    class="btn-tactile-choice active"
+                    onclick="setFontSize('normal')"
+                    type="button"
+                  >
+                    Normal Yazı
+                  </button>
+                  <button
+                    id="setup-font-large"
+                    class="btn-tactile-choice"
+                    onclick="setFontSize('large')"
+                    type="button"
+                  >
+                    Büyük Yazı
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-manual-box" aria-label="Örnek Görünüm">
+              <span class="manual-tag">Örnek Görünüm</span>
+              <p class="preview-text">
+                Eğitim boyunca açıklamalar bu büyüklükte görünecektir. Metin
+                kutularına bir kez dokunmanız yeterlidir, bilgiler sizin
+                yerinize otomatik yazılır.
+              </p>
+              <button
+                class="btn-tactile-secondary"
+                onclick="playPreviewAudio()"
+                type="button"
+              >
+                <svg class="icon-sm"><use href="#icon-volume-on"></use></svg>
+                <span>Örnek Sesi Dinle</span>
+              </button>
+            </div>
+
+            <button
+              class="btn-tactile-primary"
+              onclick="confirmSetupAndProceed()"
+              type="button"
+            >
+              Öğrenmeye Başla
+            </button>
+          </div>
+        </section>
+
+        <!-- =========================================================
+           BÖLÜM 3A: KULLANIM KILAVUZU ANA MENÜSÜ
+      ========================================================= -->
+        <section id="screen-sim-menu" class="view">
+          <header class="sim-locked-header">
+            <button
+              class="icon-tactile-btn"
+              onclick="goToHome()"
+              type="button"
+              aria-label="Ana Sayfaya Dön"
+            >
+              <svg class="icon-md"><use href="#icon-home"></use></svg>
+            </button>
+
+            <div class="progress-4-steps" aria-label="4 Aşamalı İlerleme">
+              <span class="prog-pill">1. Giriş</span>
+              <span class="prog-pill">2. Arama</span>
+              <span class="prog-pill">3. Belge</span>
+              <span class="prog-pill">4. Çıkış</span>
+            </div>
+
+            <button
+              class="icon-tactile-btn"
+              onclick="openSettingsModal()"
+              type="button"
+              aria-label="Ayarlar"
+            >
+              <svg class="icon-md"><use href="#icon-settings"></use></svg>
+            </button>
+          </header>
+
+          <div class="scroll-content sim-menu-body">
+            <h2>Çalışma Yöntemini Seçiniz</h2>
+            <p class="section-intro">
+              Kendi hızınızda ilerleyebilmek için önce rehberli eğitimi
+              tamamlayabilirsiniz, ardından bağımsız uygulama bölümü
+              açılacaktır.
+            </p>
+
+            <button
+              class="mode-manual-card"
+              onclick="startSimulationMode('tutorial')"
+              type="button"
+            >
+              <div class="mode-card-top">
+                <span class="mode-index">1. Seçenek</span>
+                <span class="status-open">Açık</span>
+              </div>
+              <h3>Rehberli Eğitim</h3>
+              <p>
+                Her adımda sesli ve yazılı açıklamalar eşliğinde, işaretli
+                alanlara dokunarak güvenle öğrenebilirsiniz.
+              </p>
+            </button>
+
+            <button
+              id="btn-mode-independent"
+              class="mode-manual-card locked"
+              onclick="handleIndependentModeClick()"
+              type="button"
+            >
+              <div class="mode-card-top">
+                <span class="mode-index">2. Seçenek</span>
+                <span id="independent-lock-badge" class="status-locked">
+                  <svg class="icon-xs"><use href="#icon-lock"></use></svg>
+                  Kilitli
+                </span>
+              </div>
+              <h3>Bağımsız Uygulama</h3>
+              <p>
+                Yönlendirme olmadan öğrendiklerinizi kendi başınıza uygulayarak
+                pekiştirebilirsiniz.
+              </p>
+            </button>
+          </div>
+        </section>
+
+        <!-- =========================================================
+           BÖLÜM 3B: KULLANIM KILAVUZU UYGULAMA EKRANI
+      ========================================================= -->
+        <section id="screen-sim-play" class="view">
+          <header class="sim-locked-header">
+            <button
+              class="icon-tactile-btn"
+              onclick="returnToSimMenu()"
+              type="button"
+              aria-label="Kullanım Kılavuzu Menüsüne Dön"
+            >
+              <svg class="icon-md"><use href="#icon-home"></use></svg>
+            </button>
+
+            <div class="progress-4-steps" id="play-progress-bar">
+              <span class="prog-pill" data-stage="1">1. Giriş</span>
+              <span class="prog-pill" data-stage="2">2. Arama</span>
+              <span class="prog-pill" data-stage="3">3. Belge</span>
+              <span class="prog-pill" data-stage="4">4. Çıkış</span>
+            </div>
+
+            <button
+              class="icon-tactile-btn"
+              onclick="openSettingsModal()"
+              type="button"
+              aria-label="Ayarlar"
+            >
+              <svg class="icon-md"><use href="#icon-settings"></use></svg>
+            </button>
+          </header>
+
+          <div class="stage-heading-bar">
+            <h3 id="current-stage-heading">
+              1. Aşama: e-Devlet Kapısına Giriş
+            </h3>
+          </div>
+
+          <div
+            id="autofill-banner"
+            class="autofill-top-banner hidden"
+            role="status"
+          >
+            Bilgiler sizin yerinize otomatik dolduruluyor...
+          </div>
+
+          <div class="scroll-content sim-dark-stage" id="simScrollArea">
+            <div class="image-stage" id="imageStage">
+              <img
+                id="step-image"
+                src="assets/images/step_01_giris_bos.jpg"
+                alt="e-Devlet Ekranı"
+              />
+              <div class="wrong-click-layer" onclick="handleWrongClick()"></div>
+              <button
+                id="target-hotspot"
+                class="hotspot"
+                onclick="handleCorrectClick()"
+                type="button"
+                aria-label="Hedef Alan"
+              ></button>
+            </div>
+          </div>
+
+          <!-- Mod 1 İçin İki Yönlü Kaydırma İpuç Kartı -->
+          <div
+            id="scroll-hint-overlay"
+            class="scroll-hint-card hidden"
+            aria-live="polite"
+          >
+            <div class="scroll-gesture-icons" aria-hidden="true">
+              <svg class="icon-md hand-anim">
+                <use href="#icon-hand-scroll"></use>
+              </svg>
+              <svg id="scroll-direction-arrow" class="icon-md arrow-anim">
+                <use href="#icon-arrow-down"></use>
+              </svg>
+            </div>
+            <span id="scroll-hint-label">Aşağı kaydırınız</span>
+          </div>
+
+          <!-- Yanlış Dokunma İçin Sesli ve Yazılı Nazik Pop-up Mesaj -->
+          <div id="gentle-toast" class="gentle-toast hidden" role="alert">
+            <p id="gentle-toast-text"></p>
+            <button
+              class="btn-toast-close"
+              onclick="hideGentleToast()"
+              type="button"
+            >
+              Anladım
+            </button>
+          </div>
+        </section>
+
+        <!-- =========================================================
+           BÖLÜM 4: KAPANIŞ VE DEĞERLENDİRME SAYFASI (2. SEÇENEK SONU)
+      ========================================================= -->
+        <section id="screen-closing" class="view">
+          <header class="sim-locked-header">
+            <button
+              class="icon-tactile-btn"
+              onclick="goToHome()"
+              type="button"
+              aria-label="Ana Sayfaya Dön"
+            >
+              <svg class="icon-md"><use href="#icon-home"></use></svg>
+            </button>
+
+            <div class="progress-4-steps" aria-label="Tamamlanan 4 Aşama">
+              <span class="prog-pill done">1. Giriş</span>
+              <span class="prog-pill done">2. Arama</span>
+              <span class="prog-pill done">3. Belge</span>
+              <span class="prog-pill done">4. Çıkış</span>
+            </div>
+
+            <button
+              class="icon-tactile-btn"
+              onclick="openSettingsModal()"
+              type="button"
+              aria-label="Ayarlar"
+            >
+              <svg class="icon-md"><use href="#icon-settings"></use></svg>
+            </button>
+          </header>
+
+          <div class="scroll-content closing-body">
+            <div class="closing-hero-card">
+              <span class="manual-tag success">Eğitim Tamamlandı</span>
+              <h2 class="closing-title">
+                Artık Kendi Başınıza İkametgâh Belgesi Alabilirsiniz
+              </h2>
+            </div>
+
+            <!-- 3 Önemli Hatırlatma Maddesi -->
+            <div class="manual-panel">
+              <h3 class="closing-subhead">
+                Unutulmaması Gereken 3 Önemli Nokta
+              </h3>
+              <ul class="closing-reminders">
+                <li>
+                  <svg class="icon-xs"><use href="#icon-check"></use></svg>
+                  <span
+                    ><strong>Kimlik ve Şifre Güvenliği:</strong> Gerçek e-Devlet
+                    uygulamasında kendi T.C. Kimlik Numaranızı ve şifrenizi
+                    kullanınız, kimseyle paylaşmayınız.</span
+                  >
+                </li>
+                <li>
+                  <svg class="icon-xs"><use href="#icon-check"></use></svg>
+                  <span
+                    ><strong>Resmî Geçerlilik:</strong> İndirdiğiniz barkodlu
+                    yerleşim yeri belgesi tüm resmî kurumlarda geçerlidir.</span
+                  >
+                </li>
+                <li>
+                  <svg class="icon-xs"><use href="#icon-check"></use></svg>
+                  <span
+                    ><strong>Güvenli Çıkış Alışkanlığı:</strong> İşleminiz
+                    bittiğinde sağ üst köşeden güvenli çıkış yapmayı
+                    unutmayınız.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- Diğer Hizmetlere Aktarım (Genelleme) Kutusu -->
+            <div class="transfer-note-box">
+              <span class="manual-tag">Diğer İşlemleriniz İçin</span>
+              <p class="transfer-text">
+                Bu kılavuzda öğrendiğiniz arama ve belge oluşturma adımlarını
+                kullanarak e-Devlet üzerinden
+                <strong>Aile Hekimi Sorgulama</strong> veya
+                <strong>Sağlık Sonuçları</strong> gibi diğer işlemlerinizi de
+                kolayca yapabilirsiniz.
+              </p>
+            </div>
+
+            <!-- En Altta Ana Sayfaya Dön Butonu -->
+            <button
+              class="btn-tactile-primary"
+              onclick="goToHome()"
+              type="button"
+            >
+              Ana Sayfaya Dön
+            </button>
+          </div>
+        </section>
+
+        <!-- =========================================================
+           9:16 ÇERÇEVE ORTASINDA BULANIK ARKA PLANLI POP-UP MODALLAR
+      ========================================================= -->
+
+        <!-- 1. Genel Bilgilendirme / Gizlilik Uyarısı / Tebrikler Pop-up'ı -->
+        <div
+          id="info-modal"
+          class="modal-backdrop hidden"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div class="modal-box" id="info-modal-box">
+            <span id="info-modal-tag" class="manual-tag">Bilgilendirme</span>
+            <h3 id="info-modal-title" class="modal-title-center">Başlık</h3>
+            <p id="info-modal-text" class="modal-text-center">Açıklama</p>
+            <button
+              id="info-modal-btn"
+              class="btn-tactile-primary"
+              type="button"
+            >
+              Anladım
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Hızlı Ayarlar Pop-up'ı -->
+        <div
+          id="settings-modal"
+          class="modal-backdrop hidden"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div class="modal-box">
+            <span class="manual-tag">Hızlı Ayarlar</span>
+            <h3 class="modal-title-center">Görünüm ve Ses Ayarları</h3>
+
+            <div class="manual-panel compact">
+              <div class="control-row">
+                <span class="control-label">Sesli Anlatım</span>
+                <button
+                  id="modal-audio-btn"
+                  class="btn-tactile-toggle active"
+                  onclick="toggleAudioSetting()"
+                  type="button"
+                >
+                  <svg class="icon-sm"><use href="#icon-volume-on"></use></svg>
+                  <span>Ses Açık</span>
+                </button>
+              </div>
+
+              <div class="control-row">
+                <span class="control-label">Ses Hızı</span>
+                <div class="btn-pair">
+                  <button
+                    id="modal-speed-slow"
+                    class="btn-tactile-choice"
+                    onclick="setAudioSpeed(0.85)"
+                    type="button"
+                  >
+                    Yavaş Ses
+                  </button>
+                  <button
+                    id="modal-speed-normal"
+                    class="btn-tactile-choice active"
+                    onclick="setAudioSpeed(1.0)"
+                    type="button"
+                  >
+                    Normal Ses
+                  </button>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <span class="control-label">Yazı Boyutu</span>
+                <div class="btn-pair">
+                  <button
+                    id="modal-font-normal"
+                    class="btn-tactile-choice active"
+                    onclick="setFontSize('normal')"
+                    type="button"
+                  >
+                    Normal Yazı
+                  </button>
+                  <button
+                    id="modal-font-large"
+                    class="btn-tactile-choice"
+                    onclick="setFontSize('large')"
+                    type="button"
+                  >
+                    Büyük Yazı
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-manual-box compact-preview">
+              <span class="manual-tag">Örnek Yazı Görünümü</span>
+              <p class="preview-text">
+                Yazı büyüklüğü ekranda bu şekilde görünecektir.
+              </p>
+            </div>
+
+            <button
+              class="btn-tactile-primary"
+              onclick="closeSettingsModal()"
+              type="button"
+            >
+              Ayarları Kaydet
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Rehberli Eğitim Adım Başı Talimat Pop-up'ı -->
+        <div
+          id="step-intro-modal"
+          class="modal-backdrop hidden"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div class="modal-box">
+            <div class="modal-header-row">
+              <span id="step-intro-badge" class="manual-tag"
+                >1. Aşama • 1 / 2</span
+              >
+              <button
+                id="modal-inline-audio-btn"
+                class="btn-tactile-mini active"
+                onclick="toggleAudioInStepModal()"
+                type="button"
+              >
+                <svg class="icon-sm"><use href="#icon-volume-on"></use></svg>
+                <span>Ses Açık</span>
+              </button>
+            </div>
+            <h3 id="step-intro-title" class="modal-title-center">
+              Adım Başlığı
+            </h3>
+            <p id="step-intro-desc" class="modal-text-center">
+              Adım açıklaması
+            </p>
+
+            <div id="step-wait-note" class="wait-note">
+              Lütfen açıklamayı dinleyiniz veya okuyunuz...
+            </div>
+            <button
+              id="step-intro-continue-btn"
+              class="btn-tactile-primary hidden"
+              onclick="closeStepIntroModal()"
+              type="button"
+            >
+              Devam Et
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Örnek PDF Önizleme Pop-up'ı -->
+        <div
+          id="pdf-modal"
+          class="modal-backdrop hidden"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div class="modal-box">
+            <span class="manual-tag success">Belge Hazır</span>
+            <h3 class="modal-title-center">Yerleşim Yeri Belgesi</h3>
+            <div class="mock-pdf-doc">
+              <p><strong>T.C. İÇİŞLERİ BAKANLIĞI</strong></p>
+              <p>Nüfus ve Vatandaşlık İşleri Genel Müdürlüğü</p>
+              <hr />
+              <p><strong>Adı Soyadı:</strong> AHMET YILMAZ</p>
+              <p><strong>T.C. Kimlik No:</strong> 12345678910</p>
+              <p>
+                <strong>Adres:</strong> Örnek Mah. Eğitim Cad. No:10 İstanbul
+              </p>
+              <p><strong>Barkod No:</strong> NV0123456789TR</p>
+            </div>
+            <p class="modal-text-center">
+              Belgenizi başarıyla görüntülediniz. Şimdi güvenli çıkış aşamasına
+              geçebilirsiniz.
+            </p>
+            <button
+              class="btn-tactile-primary"
+              onclick="finishPdfPreview()"
+              type="button"
+            >
+              Devam Et
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. Rehberli Eğitim Sonu Özet Pop-up'ı -->
+        <div
+          id="summary-modal"
+          class="modal-backdrop hidden"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div class="modal-box">
+            <h3 class="modal-title-center success-heading">Tebrikler!</h3>
+            <p id="summary-lead" class="modal-text-center">
+              Bugün şu 4 temel aşamayı başarıyla öğrendiniz:
+            </p>
+            <ul class="summary-list">
+              <li>
+                <svg class="icon-xs"><use href="#icon-check"></use></svg>
+                <span
+                  ><strong>1. Giriş:</strong> Kimlik numarası ve şifre ile
+                  e-Devlet kapısına giriş yaptınız.</span
+                >
+              </li>
+              <li>
+                <svg class="icon-xs"><use href="#icon-check"></use></svg>
+                <span
+                  ><strong>2. Arama:</strong> Arama çubuğundan İkametgâh
+                  hizmetini buldunuz.</span
+                >
+              </li>
+              <li>
+                <svg class="icon-xs"><use href="#icon-check"></use></svg>
+                <span
+                  ><strong>3. Belge:</strong> Onay verip kendiniz için belge
+                  oluşturdunuz.</span
+                >
+              </li>
+              <li>
+                <svg class="icon-xs"><use href="#icon-check"></use></svg>
+                <span
+                  ><strong>4. Çıkış:</strong> İşlem bitiminde hesabınızdan
+                  güvenli çıkış yaptınız.</span
+                >
+              </li>
+            </ul>
+            <button
+              class="btn-tactile-primary"
+              onclick="finishAndReturnSimMenu()"
+              type="button"
+            >
+              Ana Menüye Dön
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <audio id="voice-player" preload="auto"></audio>
+    <script src="app.js"></script>
+  </body>
+</html>
