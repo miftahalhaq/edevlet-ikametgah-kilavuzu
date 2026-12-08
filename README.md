@@ -1,7 +1,6 @@
 # Sadece 4 Aşamada Kendi Başınıza İkametgâh Belgesi Alma
 ### 65 Yaş ve Üzeri Yetişkinler İçin Etkileşimli e-Devlet Kullanım Kılavuzu
 
-[![Canlı Önizleme](https://img.shields.io/badge/Canlı_Önizleme-GitHub_Pages-0F766E?style=for-the-badge)](https://miftahalhaq.github.io/edevlet-ikametgah-kilavuzu/)
 [![Ders](https://img.shields.io/badge/YTÜ_BÖTE-BTO2360_Yetişkin_Eğitimi-262E3B?style=for-the-badge)](#)
 
 **Canlı Uygulama Bağlantısı:** [https://miftahalhaq.github.io/edevlet-ikametgah-kilavuzu/](https://miftahalhaq.github.io/edevlet-ikametgah-kilavuzu/)
