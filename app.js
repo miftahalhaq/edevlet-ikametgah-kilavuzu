@@ -629,7 +629,22 @@ function showPrivacyWarningModal() {
       switchScreen("screen-sim-menu");
     },
   );
-  playVoiceTrack("assets/audio/bilgilendirme_gizlilik.mp3");
+
+  const btn = document.getElementById("info-modal-btn");
+  const waitNote = document.getElementById("info-wait-note");
+  btn.classList.add("hidden");
+  waitNote.classList.remove("hidden");
+
+  const revealConfirmButton = () => {
+    waitNote.classList.add("hidden");
+    btn.classList.remove("hidden");
+  };
+
+  playVoiceTrack(
+    "assets/audio/bilgilendirme_gizlilik.mp3",
+    revealConfirmButton,
+    5000,
+  );
 }
 
 function returnToSimMenu() {
@@ -1078,6 +1093,8 @@ function showInfoModal(title, text, btnLabel, onConfirm = null) {
   const box = document.getElementById("info-modal-box");
   const tag = document.getElementById("info-modal-tag");
   const titleEl = document.getElementById("info-modal-title");
+  const waitNote = document.getElementById("info-wait-note");
+  const btn = document.getElementById("info-modal-btn");
 
   box.classList.remove("warning-mode");
   tag.classList.remove("hidden");
@@ -1088,7 +1105,40 @@ function showInfoModal(title, text, btnLabel, onConfirm = null) {
   titleEl.className = "modal-title-center";
   document.getElementById("info-modal-text").textContent = text;
 
+  waitNote.classList.add("hidden");
+  btn.classList.remove("hidden");
+  btn.textContent = btnLabel;
+  btn.onclick = () => {
+    stopAllVoiceAudio();
+    modal.classList.add("hidden");
+    if (typeof onConfirm === "function") {
+      onConfirm();
+    } else {
+      resetInactivityTimer();
+    }
+  };
+
+  modal.classList.remove("hidden");
+}
+
+function showSuccessModal(text, btnLabel, onConfirm = null) {
+  clearInactivityTimer();
+  const modal = document.getElementById("info-modal");
+  const box = document.getElementById("info-modal-box");
+  const tag = document.getElementById("info-modal-tag");
+  const titleEl = document.getElementById("info-modal-title");
+  const waitNote = document.getElementById("info-wait-note");
   const btn = document.getElementById("info-modal-btn");
+
+  box.classList.remove("warning-mode");
+  tag.classList.add("hidden");
+
+  titleEl.textContent = "Tebrikler!";
+  titleEl.className = "modal-title-center success-heading";
+  document.getElementById("info-modal-text").textContent = text;
+
+  waitNote.classList.add("hidden");
+  btn.classList.remove("hidden");
   btn.textContent = btnLabel;
   btn.onclick = () => {
     stopAllVoiceAudio();
