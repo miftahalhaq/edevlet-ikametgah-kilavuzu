@@ -11,8 +11,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/png" href="assets/images/logo_edevlet.png" />
-  ...
+    <link rel="icon" type="image/png" href="assets/images/logo_edevlet.png" />
   </head>
   <body class="font-normal">
     <!-- Vektör İkon Tanımları -->
@@ -69,6 +68,18 @@
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
         <line x1="23" y1="9" x2="17" y2="15" />
         <line x1="17" y1="9" x2="23" y2="15" />
+      </symbol>
+      <symbol
+        id="icon-replay"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="1 4 1 10 7 10" />
+        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
       </symbol>
       <symbol
         id="icon-lock"
@@ -369,10 +380,38 @@
             </button>
 
             <div class="progress-4-steps" id="play-progress-bar">
-              <span class="prog-pill" data-stage="1">1. Giriş</span>
-              <span class="prog-pill" data-stage="2">2. Arama</span>
-              <span class="prog-pill" data-stage="3">3. Belge</span>
-              <span class="prog-pill" data-stage="4">4. Çıkış</span>
+              <button
+                type="button"
+                class="prog-pill"
+                data-stage="1"
+                onclick="jumpToStage(1)"
+              >
+                1. Giriş
+              </button>
+              <button
+                type="button"
+                class="prog-pill"
+                data-stage="2"
+                onclick="jumpToStage(2)"
+              >
+                2. Arama
+              </button>
+              <button
+                type="button"
+                class="prog-pill"
+                data-stage="3"
+                onclick="jumpToStage(3)"
+              >
+                3. Belge
+              </button>
+              <button
+                type="button"
+                class="prog-pill"
+                data-stage="4"
+                onclick="jumpToStage(4)"
+              >
+                4. Çıkış
+              </button>
             </div>
 
             <button
@@ -417,11 +456,12 @@
             </div>
           </div>
 
-          <!-- Mod 1 İçin İki Yönlü Kaydırma İpuç Kartı -->
+          <!-- Mod 1 İçin Üstten Açılıp Üste Kapanan Kaydırma İpuç Kartı -->
           <div
             id="scroll-hint-overlay"
-            class="scroll-hint-card hidden"
+            class="scroll-hint-card"
             aria-live="polite"
+            aria-hidden="true"
           >
             <div class="scroll-gesture-icons" aria-hidden="true">
               <svg class="icon-md hand-anim">
@@ -665,6 +705,16 @@
               <span id="step-intro-badge" class="manual-tag"
                 >1. Aşama • 1 / 2</span
               >
+              <button
+                id="modal-replay-audio-btn"
+                class="btn-tactile-mini"
+                onclick="replayStepIntroAudio()"
+                type="button"
+                aria-label="Sesi Tekrar Dinle"
+              >
+                <svg class="icon-sm"><use href="#icon-replay"></use></svg>
+                <span>Tekrar</span>
+              </button>
               <button
                 id="modal-inline-audio-btn"
                 class="btn-tactile-mini active"

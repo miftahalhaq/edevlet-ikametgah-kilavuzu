@@ -359,6 +359,7 @@ const STEPS = [
 ========================================================= */
 let currentMode = "tutorial";
 let currentStepIndex = 0;
+let maxUnlockedStage = 1;
 let wrongAttempts = 0;
 let isTransitioning = false;
 let tutorialCompleted = false;
@@ -366,7 +367,9 @@ let tutorialCompleted = false;
 let audioEnabled = true;
 let audioSpeed = 1.0;
 let modalUnlockTimer = null;
+let inactivityTimer = null;
 
+const INACTIVITY_TIMEOUT_MS = 20000;
 const voicePlayer = document.getElementById("voice-player");
 let audioCtx = null;
 
@@ -450,6 +453,56 @@ function playSoundEffect(type) {
 }
 
 /* =========================================================
+   BAĞIMSIZ UYGULAMA: 20 SANİYE HAREKETSİZLİK SAYACI
+========================================================= */
+function clearInactivityTimer() {
+  clearTimeout(inactivityTimer);
+  inactivityTimer = null;
+}
+
+function isAnyModalOpen() {
+  const modalIds = [
+    "info-modal",
+    "settings-modal",
+    "step-intro-modal",
+    "pdf-modal",
+    "summary-modal",
+  ];
+  return modalIds.some((id) => {
+    const el = document.getElementById(id);
+    return el && !el.classList.contains("hidden");
+  });
+}
+
+function resetInactivityTimer() {
+  clearInactivityTimer();
+
+  const playActive = document
+    .getElementById("screen-sim-play")
+    .classList.contains("active");
+
+  if (
+    currentMode !== "simulation" ||
+    !playActive ||
+    isTransitioning ||
+    isAnyModalOpen()
+  ) {
+    return;
+  }
+
+  inactivityTimer = setTimeout(() => {
+    if (
+      currentMode === "simulation" &&
+      document.getElementById("screen-sim-play").classList.contains("active") &&
+      !isTransitioning &&
+      !isAnyModalOpen()
+    ) {
+      handleWrongClick();
+    }
+  }, INACTIVITY_TIMEOUT_MS);
+}
+
+/* =========================================================
    AYARLAR KONTROLLERİ
 ========================================================= */
 function syncSettingsUI() {
@@ -465,6 +518,11 @@ function syncSettingsUI() {
       ? `<svg class="icon-sm"><use href="#icon-volume-on"></use></svg><span>Ses Açık</span>`
       : `<svg class="icon-sm"><use href="#icon-volume-off"></use></svg><span>Ses Kapalı</span>`;
   });
+
+  const replayBtn = document.getElementById("modal-replay-audio-btn");
+  if (replayBtn) {
+    replayBtn.classList.toggle("hidden", !audioEnabled);
+  }
 
   document
     .getElementById("setup-speed-slow")
@@ -536,6 +594,7 @@ function switchScreen(screenId) {
 }
 
 function goToHome() {
+  clearInactivityTimer();
   stopAllVoiceAudio();
   hideAllModals();
   hideScrollHint();
@@ -574,6 +633,7 @@ function showPrivacyWarningModal() {
 }
 
 function returnToSimMenu() {
+  clearInactivityTimer();
   stopAllVoiceAudio();
   hideAllModals();
   hideScrollHint();
@@ -582,6 +642,7 @@ function returnToSimMenu() {
 }
 
 function showClosingScreen() {
+  clearInactivityTimer();
   stopAllVoiceAudio();
   hideAllModals();
   hideScrollHint();
@@ -593,6 +654,7 @@ function showClosingScreen() {
    AYARLAR MODALI (ADIMI SIFIRLAMADAN AÇILIR)
 ========================================================= */
 function openSettingsModal() {
+  clearInactivityTimer();
   stopAllVoiceAudio();
   syncSettingsUI();
   document.getElementById("settings-modal").classList.remove("hidden");
@@ -604,6 +666,8 @@ function closeSettingsModal() {
     !document.getElementById("step-intro-modal").classList.contains("hidden")
   ) {
     handleStepModalAudioAndTimer(STEPS[currentStepIndex]);
+  } else {
+    resetInactivityTimer();
   }
 }
 
@@ -634,6 +698,7 @@ function unlockIndependentMode() {
 function startSimulationMode(mode) {
   currentMode = mode;
   currentStepIndex = 0;
+  clearInactivityTimer();
   stopAllVoiceAudio();
   hideAllModals();
   hideScrollHint();
@@ -643,25 +708,54 @@ function startSimulationMode(mode) {
 }
 
 /* =========================================================
-   4 AŞAMALI İLERLEME ÇUBUĞU VE ADIM YÜKLEME
+   4 AŞAMALI İLERLEME ÇUBUĞU, AŞAMA GEÇİŞİ VE ADIM YÜKLEME
 ========================================================= */
 function update4StageProgressBar(currentStage) {
+  if (currentStage > maxUnlockedStage) {
+    maxUnlockedStage = currentStage;
+  }
+
   const pills = document.querySelectorAll("#play-progress-bar .prog-pill");
   pills.forEach((pill) => {
     const st = Number(pill.getAttribute("data-stage"));
-    pill.classList.remove("active", "done");
+    pill.classList.remove("active", "done", "unlocked");
+
     if (st < currentStage) {
       pill.classList.add("done");
+      pill.disabled = false;
     } else if (st === currentStage) {
       pill.classList.add("active");
+      pill.disabled = false;
+    } else if (st <= maxUnlockedStage) {
+      pill.classList.add("unlocked");
+      pill.disabled = false;
+    } else {
+      pill.disabled = true;
     }
   });
+}
+
+function jumpToStage(targetStage) {
+  if (isTransitioning || targetStage > maxUnlockedStage) return;
+
+  const targetIndex = STEPS.findIndex((s) => s.stage === targetStage);
+  if (targetIndex === -1) return;
+
+  clearInactivityTimer();
+  stopAllVoiceAudio();
+  hideAllModals();
+  hideScrollHint();
+  hideGentleToast();
+
+  currentStepIndex = targetIndex;
+  loadStep(currentStepIndex);
 }
 
 function loadStep(index) {
   const step = STEPS[index];
   wrongAttempts = 0;
   isTransitioning = false;
+  clearInactivityTimer();
   hideScrollHint();
   hideGentleToast();
 
@@ -693,11 +787,12 @@ function loadStep(index) {
     openStepIntroModal(step);
   } else {
     hotspot.classList.remove("highlighted");
+    resetInactivityTimer();
   }
 }
 
 /* =========================================================
-   MOD 1: İKİ YÖNLÜ KAYDIRMA İŞARETİ (AŞAĞI / YUKARI)
+   MOD 1: ÜSTTEN AÇILIP ÜSTE KAPANAN KAYDIRMA İŞARETİ
 ========================================================= */
 function updateScrollHintVisibility() {
   const hintCard = document.getElementById("scroll-hint-overlay");
@@ -717,21 +812,21 @@ function updateScrollHintVisibility() {
     introModalOpen ||
     isTransitioning
   ) {
-    hintCard.classList.add("hidden");
+    hideScrollHint();
     return;
   }
 
   const container = document.getElementById("simScrollArea");
   const hotspot = document.getElementById("target-hotspot");
   if (!container || !hotspot) {
-    hintCard.classList.add("hidden");
+    hideScrollHint();
     return;
   }
 
   const cRect = container.getBoundingClientRect();
   const hRect = hotspot.getBoundingClientRect();
   if (hRect.height === 0) {
-    hintCard.classList.add("hidden");
+    hideScrollHint();
     return;
   }
 
@@ -741,28 +836,42 @@ function updateScrollHintVisibility() {
   if (isBelowViewport) {
     arrowUse.setAttribute("href", "#icon-arrow-down");
     labelEl.textContent = "Aşağı kaydırınız";
-    hintCard.classList.remove("hidden");
+    hintCard.classList.add("visible");
+    hintCard.setAttribute("aria-hidden", "false");
   } else if (isAboveViewport) {
     arrowUse.setAttribute("href", "#icon-arrow-up");
     labelEl.textContent = "Yukarı kaydırınız";
-    hintCard.classList.remove("hidden");
+    hintCard.classList.add("visible");
+    hintCard.setAttribute("aria-hidden", "false");
   } else {
-    hintCard.classList.add("hidden");
+    hideScrollHint();
   }
 }
 
 function hideScrollHint() {
   const hintCard = document.getElementById("scroll-hint-overlay");
-  if (hintCard) hintCard.classList.add("hidden");
+  if (hintCard) {
+    hintCard.classList.remove("visible");
+    hintCard.setAttribute("aria-hidden", "true");
+  }
 }
 
-document
-  .getElementById("simScrollArea")
-  .addEventListener("scroll", updateScrollHintVisibility);
+const simScrollAreaEl = document.getElementById("simScrollArea");
+simScrollAreaEl.addEventListener("scroll", () => {
+  updateScrollHintVisibility();
+  resetInactivityTimer();
+});
+simScrollAreaEl.addEventListener(
+  "touchstart",
+  () => {
+    resetInactivityTimer();
+  },
+  { passive: true },
+);
 window.addEventListener("resize", updateScrollHintVisibility);
 
 /* =========================================================
-   REHBERLİ EĞİTİM: ADIM BAŞI TALİMAT POP-UP'I (5 SANİYE BEKLEME)
+   REHBERLİ EĞİTİM: ADIM BAŞI TALİMAT POP-UP'I VE SES TEKRARI
 ========================================================= */
 function openStepIntroModal(step) {
   const modal = document.getElementById("step-intro-modal");
@@ -791,6 +900,11 @@ function handleStepModalAudioAndTimer(step) {
   playVoiceTrack(step.audio, revealContinueButton, 2000);
 }
 
+function replayStepIntroAudio() {
+  if (!audioEnabled) return;
+  handleStepModalAudioAndTimer(STEPS[currentStepIndex]);
+}
+
 function toggleAudioInStepModal() {
   toggleAudioSetting();
   handleStepModalAudioAndTimer(STEPS[currentStepIndex]);
@@ -808,6 +922,7 @@ function closeStepIntroModal() {
 function handleCorrectClick() {
   if (isTransitioning) return;
   isTransitioning = true;
+  clearInactivityTimer();
   hideScrollHint();
 
   const wasWarningPlaying =
@@ -889,17 +1004,20 @@ function showGentleToast(message, warningAudioSrc) {
   if (warningAudioSrc) {
     playVoiceTrack(warningAudioSrc);
   }
+  resetInactivityTimer();
 }
 
 function hideGentleToast() {
   const toast = document.getElementById("gentle-toast");
   if (toast) toast.classList.add("hidden");
   stopAllVoiceAudio();
+  resetInactivityTimer();
 }
 
 function handleWrongClick() {
   if (isTransitioning) return;
 
+  clearInactivityTimer();
   stopAllVoiceAudio();
   playSoundEffect("error");
 
@@ -931,6 +1049,7 @@ function handleWrongClick() {
    REHBERLİ EĞİTİM ÖZET EKRANI VE KİLİT AÇMA BİLDİRİMİ
 ========================================================= */
 function showTutorialSummary() {
+  clearInactivityTimer();
   document.getElementById("summary-modal").classList.remove("hidden");
 }
 
@@ -954,6 +1073,7 @@ function finishAndReturnSimMenu() {
    MODAL GÖSTERİM FONKSİYONLARI
 ========================================================= */
 function showInfoModal(title, text, btnLabel, onConfirm = null) {
+  clearInactivityTimer();
   const modal = document.getElementById("info-modal");
   const box = document.getElementById("info-modal-box");
   const tag = document.getElementById("info-modal-tag");
@@ -975,6 +1095,8 @@ function showInfoModal(title, text, btnLabel, onConfirm = null) {
     modal.classList.add("hidden");
     if (typeof onConfirm === "function") {
       onConfirm();
+    } else {
+      resetInactivityTimer();
     }
   };
 
@@ -982,6 +1104,7 @@ function showInfoModal(title, text, btnLabel, onConfirm = null) {
 }
 
 function showSuccessModal(text, btnLabel, onConfirm = null) {
+  clearInactivityTimer();
   const modal = document.getElementById("info-modal");
   const box = document.getElementById("info-modal-box");
   const tag = document.getElementById("info-modal-tag");
@@ -1001,6 +1124,8 @@ function showSuccessModal(text, btnLabel, onConfirm = null) {
     modal.classList.add("hidden");
     if (typeof onConfirm === "function") {
       onConfirm();
+    } else {
+      resetInactivityTimer();
     }
   };
 

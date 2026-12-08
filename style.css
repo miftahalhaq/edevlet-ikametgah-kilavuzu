@@ -413,7 +413,7 @@ body {
 }
 
 /* =========================================================
-   KİLİTLİ TEK SATIR ÜST ÇUBUK
+   KİLİTLİ TEK SATIR ÜST ÇUBUK VE TIKLANABİLİR 4 AŞAMA
 ========================================================= */
 .sim-locked-header {
   container-type: inline-size;
@@ -470,6 +470,24 @@ body {
   background-color: var(--bg-warm-soft);
   color: var(--ink-secondary);
   border: 1.5px solid var(--ink-primary);
+  cursor: default;
+  transition: transform 0.08s ease;
+}
+
+button.prog-pill:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+button.prog-pill.unlocked {
+  cursor: pointer;
+  background-color: var(--bg-warm-card);
+  color: var(--ink-primary);
+}
+
+button.prog-pill.unlocked:active,
+button.prog-pill.done:active {
+  transform: translateY(1px);
 }
 
 .prog-pill.active {
@@ -480,6 +498,7 @@ body {
 .prog-pill.done {
   background-color: var(--success-bg);
   color: var(--success-green);
+  cursor: pointer;
 }
 
 /* =========================================================
@@ -579,7 +598,7 @@ body {
 }
 
 /* =========================================================
-   BÖLÜM 3B: SABİT AŞAMA BAŞLIĞI + KOYU PANGGUNG + TAM OTURUMLU HOTSPOT
+   BÖLÜM 3B: SABİT AŞAMA BAŞLIĞI + KOYU SAHNE + TAM OTURUMLU HOTSPOT
 ========================================================= */
 .stage-heading-bar {
   flex-shrink: 0;
@@ -648,12 +667,11 @@ body {
   }
 }
 
-/* Mod 1: İki Yönlü Kaydırma İpucu Kartı */
+/* Mod 1: Üstten Açılıp Üste Kapanan İki Yönlü Kaydırma İpucu Kartı */
 .scroll-hint-card {
   position: absolute;
-  bottom: 16px;
+  top: 112px;
   left: 50%;
-  transform: translateX(-50%);
   z-index: 35;
   background-color: var(--bg-warm-card);
   color: var(--ink-primary);
@@ -668,6 +686,22 @@ body {
   font-weight: 700;
   white-space: nowrap;
   pointer-events: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+
+  /* Kapalı / Yukarı çekilmiş başlangıç ve çıkış durumu */
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -22px);
+  transition:
+    opacity 0.26s ease,
+    transform 0.26s ease,
+    visibility 0.26s ease;
+}
+
+.scroll-hint-card.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
 }
 
 .scroll-gesture-icons {
@@ -901,12 +935,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .btn-tactile-mini {
-  padding: 6px 12px;
-  font-size: 14px;
+  padding: 6px 10px;
+  font-size: 13.5px;
   font-weight: 700;
   border: 2px solid var(--ink-primary);
   border-bottom-width: 4px;
@@ -915,8 +950,13 @@ body {
   color: var(--ink-primary);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   cursor: pointer;
+}
+
+.btn-tactile-mini:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
 }
 
 .btn-tactile-mini.active {
